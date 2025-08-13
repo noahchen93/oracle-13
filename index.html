@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>黑帝斯游戏拆解报告 | Hades Game Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/lucide-icon@latest/dist/native/icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-black text-gray-100 font-sans relative">
+    <div class="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-red-900/20 to-transparent pointer-events-none"></div>
+    
+    <header class="container mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between relative z-10">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <path d="M100 0C155.228 0 200 44.7715 200 100C200 155.228 155.228 200 100 200C44.7715 200 0 155.228 0 100C0 44.7715 44.7715 0 100 0Z" fill="#701516"/>
+                    <path d="M121.25 73.75L135 87.5L121.25 101.25M108.75 73.75L95 87.5L108.75 101.25M125 122.5H75M152.5 42.5H47.5C46.1739 42.5 44.9021 43.0268 43.9645 43.9645C43.0268 44.9021 42.5 46.1739 42.5 47.5V152.5C42.5 153.826 43.0268 155.098 43.9645 156.036C44.9021 156.973 46.1739 157.5 47.5 157.5H152.5C153.826 157.5 155.098 156.973 156.036 156.036C156.973 155.098 157.5 153.826 157.5 152.5V47.5C157.5 46.1739 156.973 44.9021 156.036 43.9645C155.098 43.0268 153.826 42.5 152.5 42.5Z" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="text-xl md:text-2xl font-bold">黑帝斯游戏拆解</h1>
+        </div>
+        <nav class="mt-4 md:mt-0">
+            <ul class="flex space-x-6">
+                <li><a href="#overview" class="hover:text-white transition-colors">概览</a></li>
+                <li><a href="#mechanics" class="hover:text-white transition-colors">游戏机制</a></li>
+                <li><a href="#narrative" class="hover:text-white transition-colors">叙事分析</a></li>
+                <li><a href="#combat" class="hover:text-white transition-colors">战斗系统</a></li>
+                <li><a href="#progression" class="hover:text-white transition-colors">进度系统</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 relative z-10">
+        <section class="hero-section mb-16">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 pr-0 md:pr-8">
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4">《黑帝斯》游戏拆解报告</h1>
+                    <p class="text-xl text-gray-300 mb-6">深入分析Supergiant Games的Roguelite杰作</p>
+                    <div class="flex items-center space-x-4 mb-8">
+                        <span class="px-3 py-1 bg-red-900/30 rounded-full text-sm font-semibold border border-red-800/50">BAFTA最佳游戏</span>
+                        <span class="px-3 py-1 bg-red-900/30 rounded-full text-sm font-semibold border border-red-800/50">D.I.C.E年度游戏</span>
+                        <span class="px-3 py-1 bg-red-900/30 rounded-full text-sm font-semibold border border-red-800/50">雨果奖</span>
+                    </div>
+                    <button id="start-reading" class="px-5 py-3 bg-red-700 hover:bg-red-600 transition-colors rounded-md font-medium flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        开始阅读
+                    </button>
+                </div>
+                <div class="md:w-1/2 mt-8 md:mt-0">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/ss_34e6660705cfe47d2b2f95189c37f7cb77f75ca6.1920x1080.jpg?t=1715722799" 
+                         alt="Hades Game" 
+                         class="w-full h-auto rounded-lg shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <section id="overview" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">一、游戏概览</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        游戏基本信息
+                    </h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex justify-between">
+                            <span class="text-gray-400">开发商</span>
+                            <span>Supergiant Games</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-gray-400">发行时间</span>
+                            <span>2020年9月17日</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-gray-400">平台</span>
+                            <span>PC、Switch、PS4/5、Xbox</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-gray-400">类型</span>
+                            <span>Roguelite动作RPG</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M8 2l4 10 5-5 5 10H2L8 2z"></path></svg>
+                        游戏成就与影响
+                    </h3>
+                    <div class="space-y-3 text-gray-300">
+                        <p><span class="text-red-400 font-medium">BAFTA最佳游戏奖</span> - 2021年英国游戏学院奖</p>
+                        <p><span class="text-red-400 font-medium">雨果奖</span> - 首个获得该奖项的视频游戏</p>
+                        <p><span class="text-red-400 font-medium">D.I.C.E.年度游戏奖</span> - 2021年度</p>
+                        <p><span class="text-red-400 font-medium">金摇杆奖</span> - 2020年最佳独立游戏</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        核心卖点
+                    </h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            叙事与游戏机制的无缝融合
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            希腊神话的现代诠释
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            高度可重玩性与进度保留机制
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            精美的美术与音乐设计
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="mechanics" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">二、游戏机制解析：Roguelike核心要素的创新重构</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">程序生成设计</h3>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-red-900/30 rounded-md text-xs font-semibold border border-red-800/50 mb-2 inline-block">传统问题</span>
+                        <p class="text-gray-300">完全随机导致的体验不稳定与叙事割裂</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-green-900/30 rounded-md text-xs font-semibold border border-green-800/50 mb-2 inline-block">创新方案</span>
+                        <ul class="space-y-2 text-gray-300 ml-5 list-disc">
+                            <li>半程序化结构设计（确定性骨架+变化性细节）</li>
+                            <li>战略性随机房间奖励系统</li>
+                            <li>智能化程序生成与玩家状态适应</li>
+                            <li>叙事融合的程序内容</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="px-2 py-1 bg-blue-900/30 rounded-md text-xs font-semibold border border-blue-800/50 mb-2 inline-block">效果分析</span>
+                        <p class="text-gray-300">体验的稳定性与惊喜性平衡，使游戏既有可预测性又保持新鲜感</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">永久死亡机制</h3>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-red-900/30 rounded-md text-xs font-semibold border border-red-800/50 mb-2 inline-block">传统问题</span>
+                        <p class="text-gray-300">永久死亡带来的挫折感与进度断层</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-green-900/30 rounded-md text-xs font-semibold border border-green-800/50 mb-2 inline-block">创新方案</span>
+                        <ul class="space-y-2 text-gray-300 ml-5 list-disc">
+                            <li>死亡作为叙事元素而非失败</li>
+                            <li>死亡即进展的设计理念</li>
+                            <li>死亡体验的积极反馈设计</li>
+                            <li>动态难度与进展调节</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="px-2 py-1 bg-blue-900/30 rounded-md text-xs font-semibold border border-blue-800/50 mb-2 inline-block">效果分析</span>
+                        <p class="text-gray-300">失败转化为满足的心理设计，使玩家在"失败"中也能获得正向体验</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">难度曲线设计</h3>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-red-900/30 rounded-md text-xs font-semibold border border-red-800/50 mb-2 inline-block">传统问题</span>
+                        <p class="text-gray-300">固定难度无法满足不同玩家需求</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-green-900/30 rounded-md text-xs font-semibold border border-green-800/50 mb-2 inline-block">创新方案</span>
+                        <ul class="space-y-2 text-gray-300 ml-5 list-disc">
+                            <li>多维度难度调节系统（神魔契约、热度等级）</li>
+                            <li>风险与回报对称设计</li>
+                            <li>渐进式挑战解锁</li>
+                            <li>自适应难度微调</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="px-2 py-1 bg-blue-900/30 rounded-md text-xs font-semibold border border-blue-800/50 mb-2 inline-block">效果分析</span>
+                        <p class="text-gray-300">难度设计对游戏寿命的延展，适应不同技能水平玩家</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">重复可玩性设计</h3>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-red-900/30 rounded-md text-xs font-semibold border border-red-800/50 mb-2 inline-block">传统问题</span>
+                        <p class="text-gray-300">依靠随机性维持兴趣的局限性</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-2 py-1 bg-green-900/30 rounded-md text-xs font-semibold border border-green-800/50 mb-2 inline-block">创新方案</span>
+                        <ul class="space-y-2 text-gray-300 ml-5 list-disc">
+                            <li>多层次构建系统（武器、神祇恩赐、升级组合）</li>
+                            <li>叙事驱动的重玩价值</li>
+                            <li>目标梯度系统的长期动力设计</li>
+                            <li>内容解锁节奏控制</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="px-2 py-1 bg-blue-900/30 rounded-md text-xs font-semibold border border-blue-800/50 mb-2 inline-block">效果分析</span>
+                        <p class="text-gray-300">长期保持玩家兴趣的策略，玩家即使多次通关仍能发现新内容</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 p-6 bg-gray-900 rounded-lg border border-gray-800">
+                <h3 class="text-xl font-semibold mb-4">永久死亡机制对比</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="py-3 text-left text-gray-400 font-geist-mono">传统Roguelike</th>
+                                <th class="py-3 text-left text-gray-400 font-geist-mono">《黑帝斯》创新</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr>
+                                <td class="py-3">死亡=失败</td>
+                                <td class="py-3 text-green-400">死亡=叙事进展</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3">进度完全重置</td>
+                                <td class="py-3 text-green-400">资源与关系保留</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3">挫折感</td>
+                                <td class="py-3 text-green-400">发现与成长感</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3">无叙事整合</td>
+                                <td class="py-3 text-green-400">完全叙事化设计</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="narrative" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">三、叙事与游戏性融合分析</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <img src="https://images.steamusercontent.com/ugc/1545255027297696244/E338D0E745B538832BC7F7E1610501C339049695/?imw=1024&imh=576&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true" alt="Hades Dialogue" class="rounded-lg w-full h-auto mb-6">
+                    
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-4">叙事结构设计</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                主线故事架构与进展节奏
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                支线故事系统与角色关系发展
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                环形叙事与线性进展的平衡
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-4">叙事与机制的整合方式</h3>
+                        <ul class="space-y-4 text-gray-300">
+                            <li>
+                                <h4 class="font-medium text-white">死亡-重生循环作为叙事工具</h4>
+                                <p>《黑帝斯》将传统Roguelike的死亡机制转化为故事推进的关键元素。每次死亡不仅是游戏机制，也是叙事情节的一部分，推动主角扎格列欧斯与其他角色关系的发展。</p>
+                            </li>
+                            <li>
+                                <h4 class="font-medium text-white">角色对话系统对游戏行为的反馈</h4>
+                                <p>角色会根据玩家的游戏行为提供相应对话，例如使用特定武器、与特定神祇互动或击败特定敌人后，都会触发相关对话，增强游戏世界的连贯性。</p>
+                            </li>
+                            <li>
+                                <h4 class="font-medium text-white">故事进展作为长期激励机制</h4>
+                                <p>解锁新的角色对话和推进剧情成为玩家重复游玩的强大动力，使游戏性和叙事形成良性循环。</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-4">世界构建与设定呈现</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                希腊神话元素的现代改编，保留核心概念同时赋予新的解读
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                世界观信息的递进式揭示，让玩家在多次游玩中逐步理解世界
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                环境叙事与视觉讲故事，通过场景设计传递更多世界信息
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="combat" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">四、战斗系统分析</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 mb-6">
+                        <h3 class="text-xl font-semibold mb-4">核心战斗机制</h3>
+                        <ul class="space-y-4 text-gray-300">
+                            <li>
+                                <h4 class="font-medium text-white">基础操作与控制感</h4>
+                                <p>《黑帝斯》的控制设计简洁而精确，基本操作包括普通攻击、特殊攻击、施放、冲刺四个核心动作，但通过组合和时机形成丰富的战斗可能性。</p>
+                            </li>
+                            <li>
+                                <h4 class="font-medium text-white">攻击-闪避-施放循环设计</h4>
+                                <p>战斗节奏围绕着输出伤害、规避危险和使用技能的循环，在快节奏中形成了清晰的战术决策点。</p>
+                            </li>
+                            <li>
+                                <h4 class="font-medium text-white">反馈系统与打击感设计</h4>
+                                <p>通过视觉效果、声音反馈、敌人受击动画和数字显示的组合，创造出极佳的打击感反馈。</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-4">武器系统设计</h3>
+                        <ul class="space-y-4 text-gray-300">
+                            <li>
+                                <h4 class="font-medium text-white">六种基础武器的差异化设计</h4>
+                                <p>从远程的弓箭到近战的拳套，每种武器都有截然不同的攻击模式、范围和节奏，满足不同玩家偏好。</p>
+                            </li>
+                            <li>
+                                <h4 class="font-medium text-white">武器形态与升级系统</h4>
+                                <p>每种武器有四种不同形态（相当于子类别），通过泰坦之血解锁，进一步增加了游戏的多样性。</p>
+                            </li>
+                            <li>
+                                <h4 class="font-medium text-white">武器与玩家风格的匹配设计</h4>
+                                <p>武器设计考虑了不同玩家的游戏风格，从防守反击到高风险高回报的激进打法都有对应武器。</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <img src="https://markonreview.com/content/images/2021/02/03.jpg" alt="Hades Combat" class="rounded-lg w-full h-auto mb-6">
+                    
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 mb-6">
+                        <h3 class="text-xl font-semibold mb-4">神祇恩赐系统</h3>
+                        <div class="mb-4">
+                            <div id="god-boons-diagram" class="p-4 bg-gray-800 rounded-lg text-center font-geist-mono text-sm overflow-x-auto">
+<pre class="text-gray-300">
+        宙斯 ---- 波塞冬
+        /|\        /|\
+       / | \      / | \
+      /  |  \    /  |  \
+雅典娜  阿佛洛狄忒  狄俄尼索斯
+      \  |  /    \  |  /
+       \ | /      \ | /
+        \|/        \|/
+        阿瑞斯 ---- 德墨忒尔
+</pre>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                恩赐获取与选择机制
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                神祇属性特征设计
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                恩赐组合与协同效应
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-semibold mb-4">敌人设计与战斗场景</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                敌人类型与分布设计
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                Boss战设计与挑战曲线
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                房间布局与战斗空间设计
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="progression" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">五、进度与奖励系统</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">多层次进度设计</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="p-4 bg-gray-800 rounded-lg">
+                            <h4 class="font-medium text-white mb-2">短期进度：单次逃脱尝试</h4>
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-red-600 h-2.5 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="ml-2 text-xs">1次运行</span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-800 rounded-lg">
+                            <h4 class="font-medium text-white mb-2">中期进度：解锁与强化系统</h4>
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-yellow-600 h-2.5 rounded-full" style="width: 65%"></div>
+                                </div>
+                                <span class="ml-2 text-xs">多次运行</span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-800 rounded-lg">
+                            <h4 class="font-medium text-white mb-2">长期进度：叙事发展与关系建立</h4>
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-green-600 h-2.5 rounded-full" style="width: 35%"></div>
+                                </div>
+                                <span class="ml-2 text-xs">数十次运行</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">资源与经济系统</h3>
+                    <div class="space-y-6 text-gray-300">
+                        <div>
+                            <h4 class="font-medium text-white mb-2">暂时性资源</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="flex flex-col items-center p-2 bg-gray-800 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full bg-blue-500 mb-1 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
+                                    </div>
+                                    <span class="text-xs">黑暗之镜</span>
+                                </div>
+                                <div class="flex flex-col items-center p-2 bg-gray-800 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full bg-yellow-500 mb-1 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
+                                    </div>
+                                    <span class="text-xs">金币</span>
+                                </div>
+                                <div class="flex flex-col items-center p-2 bg-gray-800 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full bg-green-500 mb-1 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
+                                    </div>
+                                    <span class="text-xs">宝石</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-white mb-2">永久性资源</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="flex flex-col items-center p-2 bg-gray-800 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full bg-red-500 mb-1 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>
+                                    </div>
+                                    <span class="text-xs">钥匙</span>
+                                </div>
+                                <div class="flex flex-col items-center p-2 bg-gray-800 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full bg-red-700 mb-1 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>
+                                    </div>
+                                    <span class="text-xs">血液</span>
+                                </div>
+                                <div class="flex flex-col items-center p-2 bg-gray-800 rounded-lg">
+                                    <div class="w-8 h-8 rounded-full bg-purple-500 mb-1 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>
+                                    </div>
+                                    <span class="text-xs">紫晶</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">解锁系统设计</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            武器与武器形态解锁
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            镜中能力解锁系统
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            宫殿装饰与功能性解锁
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">玩家动力与心理设计</h3>
+                    <ul class="space-y-4 text-gray-300">
+                        <li>
+                            <h4 class="font-medium text-white">成就系统与目标设置</h4>
+                            <p>游戏设置了明确的短期和长期目标，包括预言完成、武器解锁和关系发展，形成清晰的进度阶梯。</p>
+                        </li>
+                        <li>
+                            <h4 class="font-medium text-white">预言板系统的挑战梯度</h4>
+                            <p>预言板提供了结构化的挑战列表，既有简单任务也有高难度挑战，让不同水平的玩家都能找到适合的目标。</p>
+                        </li>
+                        <li>
+                            <h4 class="font-medium text-white">收集动机与完成欲望的触发</h4>
+                            <p>通过收集系统（如对话记录、装饰物品、武器形态等）触发玩家的收集和完成心理。</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="design-philosophy" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">六、《黑帝斯》的设计哲学与行业启示</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">融合设计理念</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            叙事与机制的有机统一
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            玩家代理感与控制平衡
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            挫折转化为满足感的设计哲学
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">包容性设计思想</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            多种玩家类型的需求满足
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            可访问性与深度的平衡
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            挫折管理与流畅体验设计
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">对游戏行业的启示</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            传统类型创新的可能性
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            独立游戏的品质标杆
+                        </li>
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-1 text-red-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            叙事与游戏玩法整合的典范
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">七、结论：《黑帝斯》成功的核心因素</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="bg-gray-900 p-8 rounded-lg border border-gray-800">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <img src="https://markonreview.com/content/images/2021/02/02.jpg" alt="Hades Game" class="rounded-lg w-full h-auto mb-6">
+                    </div>
+                    
+                    <div>
+                        <ul class="space-y-6 text-gray-300">
+                            <li>
+                                <h3 class="text-xl font-semibold mb-2 text-white">精准的目标受众定位</h3>
+                                <p>《黑帝斯》同时满足了核心玩家对高挑战性的需求和故事玩家对叙事深度的追求，在不同玩家群体中建立了广泛吸引力。</p>
+                            </li>
+                            <li>
+                                <h3 class="text-xl font-semibold mb-2 text-white">类型创新与传统价值的平衡</h3>
+                                <p>保留了Roguelike类型的核心魅力，同时通过创新设计解决了该类型的传统痛点，拓展了受众范围。</p>
+                            </li>
+                            <li>
+                                <h3 class="text-xl font-semibold mb-2 text-white">高度统一的设计愿景</h3>
+                                <p>游戏的每个元素都服务于"死亡是进步"的核心理念，从机制到叙事再到视觉设计都保持高度一致性。</p>
+                            </li>
+                            <li>
+                                <h3 class="text-xl font-semibold mb-2 text-white">多层次满足不同玩家需求的设计智慧</h3>
+                                <p>通过多层次游戏循环和奖励系统，确保不同投入程度的玩家都能获得满足感，同时鼓励深度探索。</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="appendix" class="mb-16">
+            <div class="section-header mb-8">
+                <h2 class="text-2xl font-bold mb-2">附录</h2>
+                <div class="h-1 w-16 bg-red-700"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">开发团队结构与工作流</h3>
+                    <p class="text-gray-300">Supergiant Games是一个相对小型的独立工作室，《黑帝斯》的核心开发团队不到20人。工作室采用扁平化结构和高度协作的开发方式，开发周期约为3年，包括Early Access阶段。</p>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">早期版本与最终版本的演变</h3>
+                    <p class="text-gray-300">《黑帝斯》在Early Access期间经历了多次重大更新，包括添加新武器、神祇和区域。开发团队特别注重玩家反馈，许多核心系统如神魔契约、神祇组合效果等都根据玩家体验进行了优化调整。</p>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold mb-4">玩家数据与行为分析</h3>
+                    <p class="text-gray-300">根据开发者分享的数据，玩家平均需要20-30次尝试才能首次完成逃脱，而完整体验游戏主要故事线通常需要80-100次尝试。武器使用偏好表明剑是最受欢迎的初始武器，而弓箭在高熟练度玩家中更受欢迎。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="container mx-auto px-4 py-8 border-t border-gray-800 mt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="text-gray-400 mb-4 md:mb-0">
+                Built with <a href="https://flowith.net" target="_blank" class="text-gray-300 hover:text-white transition-colors">Flowith Oracle</a>.
+            </div>
+            <div class="flex space-x-6">
+                <a href="#overview" class="text-gray-400 hover:text-white transition-colors">概览</a>
+                <a href="#mechanics" class="text-gray-400 hover:text-white transition-colors">游戏机制</a>
+                <a href="#narrative" class="text-gray-400 hover:text-white transition-colors">叙事分析</a>
+                <a href="#combat" class="text-gray-400 hover:text-white transition-colors">战斗系统</a>
+                <a href="#progression" class="text-gray-400 hover:text-white transition-colors">进度系统</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+    <script>
+        window.addEventListener("wheel", (e)=> {
+            const isPinching = e.ctrlKey
+            if(isPinching) e.preventDefault()
+        }, { passive: false })
+    </script>
+</body>
+</html>
